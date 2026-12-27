@@ -95,6 +95,13 @@ create table if not exists doacoes (
   created_at timestamptz not null default now()
 );
 
+-- ---------- Permissões de tabela ----------
+-- Sem isso o Supabase bloqueia a leitura (permission denied), mesmo com RLS.
+-- O RLS abaixo continua valendo: o visitante só lê settings e fotos.
+grant usage on schema public to anon, authenticated;
+grant select on settings, fotos to anon;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+
 -- ---------- RLS: visitante nunca lê reservas, pontos ou doações ----------
 alter table admins enable row level security;
 alter table settings enable row level security;
