@@ -9,7 +9,7 @@ const Admin = lazy(() => import('./pages/Admin'));
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <Routes>
         <Route path="/" element={<Campanha />} />
         <Route
